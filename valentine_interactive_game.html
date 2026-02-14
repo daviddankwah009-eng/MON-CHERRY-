@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Eloise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;background:linear-gradient(160deg,#2b0014,#4a001f,#7a0036,#b3004b);color:#fff}
+
+#bgHearts{position:fixed;inset:0;overflow:hidden;z-index:0}
+.heart{position:absolute;width:12px;height:12px;background:#ff4d88;transform:rotate(45deg);animation:floatUp linear infinite;opacity:.7;filter:drop-shadow(0 0 6px #ff99bb)}
+.heart:before,.heart:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#ff4d88}
+.heart:before{left:-6px}.heart:after{top:-6px}
+@keyframes floatUp{from{transform:translateY(100vh) rotate(45deg);opacity:.9}to{transform:translateY(-10vh) rotate(45deg);opacity:0}}
+
+#app{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;padding:14px}
+
+.card{width:100%;max-width:430px;height:100%;max-height:820px;border-radius:28px;background:linear-gradient(180deg,rgba(255,240,245,.18),rgba(255,255,255,.05));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 40px rgba(255,0,90,.35);padding:18px 16px 22px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;animation:beatGlow 2.2s infinite}
+@keyframes beatGlow{0%,100%{box-shadow:0 0 30px rgba(255,0,90,.25)}50%{box-shadow:0 0 60px rgba(255,120,170,.6)}}
+
+h1{font-family:'Great Vibes',cursive;font-size:42px;letter-spacing:1px;margin-top:4px;text-shadow:0 0 12px rgba(255,180,210,.9);animation:titleFloat 3s ease-in-out infinite;text-align:center}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.subtitle{font-family:'Playfair Display',serif;font-weight:700;text-align:center;margin-top:6px;font-size:18px}
+
+.photo-wrap{margin-top:12px;width:160px;height:160px;border-radius:50%;padding:6px;background:conic-gradient(#ff9ec4,#ffd6e7,#ff4d88,#ff9ec4);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #fff;animation:photoPulse 2s infinite}
+@keyframes photoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.photo-inner img{width:100%;height:100%;object-fit:cover}
+
+.timer{margin-top:12px;font-weight:700;font-size:16px;background:rgba(0,0,0,.35);padding:10px 12px;border-radius:14px;text-align:center;line-height:1.4;border:1px solid rgba(255,255,255,.25);animation:beatGlow 2.5s infinite}
+.hidden{display:none}
+
+.progress{width:100%;height:10px;border-radius:999px;background:rgba(255,255,255,.2);margin-top:12px;overflow:hidden}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#ffb3d1,#ff4d88,#ffd6e7);box-shadow:0 0 12px #ff4d88;transition:width .5s}
+
+.section{margin-top:14px;width:100%;text-align:center;animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.question{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;margin-bottom:10px}
+
+.btn{width:100%;margin-top:10px;padding:14px 12px;border-radius:16px;border:none;font-weight:800;font-size:16px;letter-spacing:.3px;cursor:pointer;transition:.2s}
+.btn-love{background:linear-gradient(135deg,#ff9ec4,#ff4d88);color:#fff;box-shadow:0 0 16px rgba(255,90,140,.8);animation:btnBeat 1.6s infinite}
+@keyframes btnBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn-soft{background:#eee;color:#333}
+.btn:active{transform:scale(.95)}
+
+#scratchWrap{margin-top:14px;width:100%;position:relative;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.4)}
+#scratchMsg{background:linear-gradient(135deg,#fff0f6,#ffd6e7);color:#7a0036;font-weight:900;font-size:20px;text-align:center;padding:30px 14px;font-family:'Playfair Display',serif}
+#scratchCanvas{position:absolute;inset:0}
+
+.confetti{position:fixed;width:10px;height:16px;border-radius:4px;animation:conf 1.6s linear forwards;z-index:5}
+@keyframes conf{to{transform:translateY(100vh) rotate(900deg);opacity:0}}
+
+.popup{margin-top:8px;font-weight:800;font-size:14px;color:#ffd6e7;animation:fadeIn .4s ease}
+</style>
+</head>
+
+<body>
+<div id="bgHearts"></div>
+
+<audio id="bgm" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-ambient-11063.mp3" type="audio/mpeg">
+</audio>
+
+<div id="app"><div class="card">
+<h1>For You ❤️</h1>
+<div class="subtitle">A little surprise made with love</div>
+
+<div class="photo-wrap"><div class="photo-inner">
+<img src="/mnt/data/1000037348.jpg" alt="Her photo"></div></div>
+
+<div class="timer hidden" id="timerBox">Your special date countdown has started…<div id="timerText"></div></div>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="section" id="stage"></div>
+
+<div id="scratchWrap" class="hidden">
+<div id="scratchMsg">Anything you want is on me.</div>
+<canvas id="scratchCanvas"></canvas>
+</div>
+
+</div></div>
+
+<script>
+// background hearts
+const bg=document.getElementById('bgHearts');
+for(let i=0;i<60;i++){const h=document.createElement('div');h.className='heart';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=Math.random()*5+'s';bg.appendChild(h);} 
+
+// music start on first tap
+window.addEventListener('click',()=>{const a=document.getElementById('bgm');if(a.paused)a.play().catch(()=>{});},{once:true});
+
+// countdown after final yes
+const TOTAL=((14+5)*24*60*60)*1000;
+function startCountdown(){
+ if(localStorage.getItem('val_final_start')) return;
+ const start=Date.now();
+ localStorage.setItem('val_final_start',start);
+ document.getElementById('timerBox').classList.remove('hidden');
+ runTimer();
+}
+function runTimer(){
+ const start=parseInt(localStorage.getItem('val_final_start')||0);
+ if(!start) return;
+ const end=start+TOTAL;
+ function tick(){
+  const diff=Math.max(0,end-Date.now());
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
+  document.getElementById('timerText').innerText=`${d}d ${h}h ${m}m ${s}s left`;
+ }
+ tick(); setInterval(tick,1000);
+}
+runTimer();
+
+function vib(){if(navigator.vibrate)navigator.vibrate(50);} 
+function confettiHearts(){
+ for(let i=0;i<60;i++){
+  const c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*100+'vw';
+  c.style.top='-10px';
+  c.style.background=['#ff4d88','#ffd6e7','#ffffff','#ff9ec4'][Math.floor(Math.random()*4)];
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),1700);
+ }
+}
+
+let step=0;
+const stage=document.getElementById('stage');
+const bar=document.getElementById('bar');
+
+function render(){
+ bar.style.width=(step/4)*100+'%';
+
+ if(step===0){stage.innerHTML=`<div class='question'>Who has the most beautiful smile in Ghana?</div><button class='btn btn-love'>Eloise Akosua</button><button class='btn btn-soft'>Someone Else</button>`}
+ else if(step===1){stage.innerHTML=`<div class='question'>Who has been on my mind since I woke up?</div><button class='btn btn-love'>David Dankwah</button><button class='btn btn-soft'>Another Guy</button>`}
+ else if(step===2){stage.innerHTML=`<div class='question'>Final question… Will you be my Valentine?</div><button id='yesBtn' class='btn btn-love'>Yes ❤️</button><button id='noBtn' class='btn btn-soft'>No</button><div id='popup' class='popup'></div>`;setupNoFlow()}
+ else if(step===3){
+   stage.innerHTML=`<div class='question'>It’s a date. Get ready to be treated like a queen.</div>`;
+   document.getElementById('scratchWrap').classList.remove('hidden');
+   startCountdown();
+   setupScratch();
+ }
+
+ Array.from(stage.querySelectorAll('button')).forEach(b=>{
+  if(b.id==='noBtn') return;
+  b.onclick=()=>{vib();confettiHearts();step++;render();};
+ });
+}
+
+function setupNoFlow(){
+ const no=document.getElementById('noBtn');
+ const yes=document.getElementById('yesBtn');
+ const pop=document.getElementById('popup');
+ let tries=0;
+ const lines=[
+  'Are you sure? Tap carefully ❤️',
+  'Think again… my heart is on the line.',
+  'Last chance… look at that Yes button again.'
+ ];
+ no.onclick=()=>{
+  vib();
+  if(tries<3){
+   pop.innerText=lines[tries];
+   no.style.transform=`translate(${(Math.random()*120-60)}px,${(Math.random()*40-20)}px)`;
+   tries++;
+  }else{
+   no.className='btn btn-love';
+   no.innerText='Yes ❤️';
+   yes.innerText='Yes ❤️';
+   pop.innerText='There is only one correct answer now.';
+   no.onclick=yes.onclick=()=>{vib();confettiHearts();step++;render();};
+  }
+ };
+}
+
+function setupScratch(){
+ const c=document.getElementById('scratchCanvas');
+ const wrap=document.getElementById('scratchWrap');
+ c.width=wrap.offsetWidth; c.height=wrap.offsetHeight;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#999'; ctx.fillRect(0,0,c.width,c.height);
+ ctx.globalCompositeOperation='destination-out';
+ let down=false;
+ function scratch(x,y){ctx.beginPath();ctx.arc(x,y,34,0,Math.PI*2);ctx.fill();}
+ c.onpointerdown=e=>{down=true;scratch(e.offsetX,e.offsetY);vib();};
+ c.onpointermove=e=>{if(down)scratch(e.offsetX,e.offsetY);};
+ window.onpointerup=()=>down=false;
+}
+
+render();
+</script>
+</body>
+</html>
